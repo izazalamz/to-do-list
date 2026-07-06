@@ -1,0 +1,280 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  padding: 50px;
+}
+
+/* ==========================
+      MAIN CONTAINER
+========================== */
+
+.todo-container {
+  width: 700px;
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.todo-container h1 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* ==========================
+      INPUT AREA
+========================== */
+
+.input-container {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+#taskInput {
+  flex: 1;
+  padding: 12px 15px;
+  font-size: 18px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition: 0.25s;
+}
+
+#taskInput:focus {
+  border-color: #2563eb;
+}
+
+/* ==========================
+      ADD BUTTON
+========================== */
+
+.action-btn {
+  width: 120px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+
+  transition: 0.25s;
+}
+
+.add-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.add-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ==========================
+      TASK LIST
+========================== */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ==========================
+      EACH TASK
+========================== */
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+
+  padding: 15px 20px;
+
+  transition: 0.25s;
+}
+
+.task:hover {
+  border-color: #cbd5e1;
+}
+
+/* ==========================
+      TASK TEXT
+========================== */
+
+.task-text {
+  font-size: 18px;
+  word-break: break-word;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* ==========================
+      ACTIONS
+========================== */
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.check-btn,
+.delete-btn {
+  padding: 8px 14px;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: 0.25s;
+
+  font-size: 15px;
+}
+
+/* ==========================
+      CHECK
+========================== */
+
+.check-btn {
+  background: #15803d;
+  
+  color: white;
+}
+
+.check-btn:hover {
+  background: #16a34a;
+  
+}
+
+.check-btn.checked {
+  background: #fde047;
+  
+  color: rgb(0, 0, 0);
+}
+
+.check-btn.checked:hover {
+  background: #e7c51a;
+}
+
+/* ==========================
+      DELETE
+========================== */
+
+.delete-btn {
+  background: #e5e7eb;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  color: white;
+}
+
+/* ==========================
+      MODAL
+========================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: 0.25s;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal {
+  width: 380px;
+
+  background: white;
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  text-align: center;
+
+  animation: popup 0.2s ease;
+}
+
+.modal h2 {
+  margin-bottom: 15px;
+}
+
+.modal p {
+  margin-bottom: 25px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.modal-btn {
+  width: 90px;
+  padding: 10px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: 0.25s;
+}
+
+.cancel-btn {
+  background: #d1d5db;
+}
+
+.cancel-btn:hover {
+  background: #9ca3af;
+  color: white;
+}
+
+.confirm-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.confirm-btn:hover {
+  background: #b91c1c;
+}
+
+@keyframes popup {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
